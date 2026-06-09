@@ -1,0 +1,357 @@
+EESchema Schematic File Version 4
+LIBS:bms-12s-cache
+EELAYER 26 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 5 8
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L Device:Q_NMOS_GDS Q?
+U 1 1 5E61BBB3
+P 3850 2450
+AR Path="/5E5329B6/5E61BBB3" Ref="Q?"  Part="1" 
+AR Path="/5E61BBB3" Ref="Q?"  Part="1" 
+AR Path="/5E61BAE3/5E61BBB3" Ref="Q3"  Part="1" 
+F 0 "Q3" H 4056 2496 50  0000 L CNN
+F 1 "AUIRLR2905Z" H 4056 2405 50  0000 L CNN
+F 2 "customFootprints:TO-263-2_HandSolder" H 4050 2550 50  0001 C CNN
+F 3 "~" H 3850 2450 50  0001 C CNN
+	1    3850 2450
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Device:R_Small R?
+U 1 1 5E61BBBA
+P 4200 2550
+AR Path="/5E61BBBA" Ref="R?"  Part="1" 
+AR Path="/5E61BAE3/5E61BBBA" Ref="R35"  Part="1" 
+F 0 "R35" H 4259 2596 50  0000 L CNN
+F 1 "2k5" H 4259 2505 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 4200 2550 50  0001 C CNN
+F 3 "~" H 4200 2550 50  0001 C CNN
+	1    4200 2550
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR?
+U 1 1 5E61BBC1
+P 3750 2650
+AR Path="/5E61BBC1" Ref="#PWR?"  Part="1" 
+AR Path="/5E61BAE3/5E61BBC1" Ref="#PWR084"  Part="1" 
+F 0 "#PWR084" H 3750 2400 50  0001 C CNN
+F 1 "GND" H 3750 2500 50  0000 C CNN
+F 2 "" H 3750 2650 50  0000 C CNN
+F 3 "" H 3750 2650 50  0000 C CNN
+	1    3750 2650
+	1    0    0    -1  
+$EndComp
+Text HLabel 3350 2250 0    50   Input ~ 0
+R1_SET_GND
+Text HLabel 3350 3650 0    50   Input ~ 0
+R1_RESET_GND
+Text HLabel 7250 3600 0    50   Input ~ 0
+R2_RESET_GND
+Text HLabel 7300 2300 0    50   Input ~ 0
+R2_SET_GND
+Text HLabel 4950 2250 2    50   Input ~ 0
+R1_SET
+Text HLabel 4950 3650 2    50   Input ~ 0
+R1_RESET
+Text HLabel 8900 2300 2    50   Input ~ 0
+R2_SET
+Text HLabel 8850 3600 2    50   Input ~ 0
+R2_RESET
+Wire Wire Line
+	4950 2250 4200 2250
+Wire Wire Line
+	4200 2250 4200 2450
+Wire Wire Line
+	4200 2450 4050 2450
+Connection ~ 4200 2450
+Wire Wire Line
+	4200 2650 3750 2650
+Connection ~ 3750 2650
+Wire Wire Line
+	3350 2250 3550 2250
+$Comp
+L Device:Q_NMOS_GDS Q?
+U 1 1 5E61DDCB
+P 3850 3850
+AR Path="/5E5329B6/5E61DDCB" Ref="Q?"  Part="1" 
+AR Path="/5E61DDCB" Ref="Q?"  Part="1" 
+AR Path="/5E61BAE3/5E61DDCB" Ref="Q4"  Part="1" 
+F 0 "Q4" H 4056 3896 50  0000 L CNN
+F 1 "AUIRLR2905Z" H 4056 3805 50  0000 L CNN
+F 2 "customFootprints:TO-263-2_HandSolder" H 4050 3950 50  0001 C CNN
+F 3 "~" H 3850 3850 50  0001 C CNN
+	1    3850 3850
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Device:R_Small R?
+U 1 1 5E61DDD1
+P 4200 3950
+AR Path="/5E61DDD1" Ref="R?"  Part="1" 
+AR Path="/5E61BAE3/5E61DDD1" Ref="R36"  Part="1" 
+F 0 "R36" H 4259 3996 50  0000 L CNN
+F 1 "2k5" H 4259 3905 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 4200 3950 50  0001 C CNN
+F 3 "~" H 4200 3950 50  0001 C CNN
+	1    4200 3950
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR?
+U 1 1 5E61DDD7
+P 3750 4050
+AR Path="/5E61DDD7" Ref="#PWR?"  Part="1" 
+AR Path="/5E61BAE3/5E61DDD7" Ref="#PWR085"  Part="1" 
+F 0 "#PWR085" H 3750 3800 50  0001 C CNN
+F 1 "GND" H 3750 3900 50  0000 C CNN
+F 2 "" H 3750 4050 50  0000 C CNN
+F 3 "" H 3750 4050 50  0000 C CNN
+	1    3750 4050
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4950 3650 4200 3650
+Wire Wire Line
+	4200 3650 4200 3850
+Wire Wire Line
+	4200 3850 4050 3850
+Connection ~ 4200 3850
+Wire Wire Line
+	4200 4050 3750 4050
+Connection ~ 3750 4050
+$Comp
+L Device:Q_NMOS_GDS Q?
+U 1 1 5E61DF9C
+P 7800 2500
+AR Path="/5E5329B6/5E61DF9C" Ref="Q?"  Part="1" 
+AR Path="/5E61DF9C" Ref="Q?"  Part="1" 
+AR Path="/5E61BAE3/5E61DF9C" Ref="Q5"  Part="1" 
+F 0 "Q5" H 8006 2546 50  0000 L CNN
+F 1 "AUIRLR2905Z" H 8006 2455 50  0000 L CNN
+F 2 "customFootprints:TO-263-2_HandSolder" H 8000 2600 50  0001 C CNN
+F 3 "~" H 7800 2500 50  0001 C CNN
+	1    7800 2500
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Device:R_Small R?
+U 1 1 5E61DFA3
+P 8150 2600
+AR Path="/5E61DFA3" Ref="R?"  Part="1" 
+AR Path="/5E61BAE3/5E61DFA3" Ref="R37"  Part="1" 
+F 0 "R37" H 8209 2646 50  0000 L CNN
+F 1 "2k5" H 8209 2555 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 8150 2600 50  0001 C CNN
+F 3 "~" H 8150 2600 50  0001 C CNN
+	1    8150 2600
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR?
+U 1 1 5E61DFAA
+P 7700 2700
+AR Path="/5E61DFAA" Ref="#PWR?"  Part="1" 
+AR Path="/5E61BAE3/5E61DFAA" Ref="#PWR086"  Part="1" 
+F 0 "#PWR086" H 7700 2450 50  0001 C CNN
+F 1 "GND" H 7700 2550 50  0000 C CNN
+F 2 "" H 7700 2700 50  0000 C CNN
+F 3 "" H 7700 2700 50  0000 C CNN
+	1    7700 2700
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	8900 2300 8150 2300
+Wire Wire Line
+	8150 2300 8150 2500
+Wire Wire Line
+	8150 2500 8000 2500
+Connection ~ 8150 2500
+Wire Wire Line
+	8150 2700 7700 2700
+Connection ~ 7700 2700
+$Comp
+L Device:Q_NMOS_GDS Q?
+U 1 1 5E61E13E
+P 7750 3800
+AR Path="/5E5329B6/5E61E13E" Ref="Q?"  Part="1" 
+AR Path="/5E61E13E" Ref="Q?"  Part="1" 
+AR Path="/5E61BAE3/5E61E13E" Ref="Q6"  Part="1" 
+F 0 "Q6" H 7956 3846 50  0000 L CNN
+F 1 "AUIRLR2905Z" H 7956 3755 50  0000 L CNN
+F 2 "customFootprints:TO-263-2_HandSolder" H 7950 3900 50  0001 C CNN
+F 3 "~" H 7750 3800 50  0001 C CNN
+	1    7750 3800
+	-1   0    0    -1  
+$EndComp
+$Comp
+L Device:R_Small R?
+U 1 1 5E61E145
+P 8100 3900
+AR Path="/5E61E145" Ref="R?"  Part="1" 
+AR Path="/5E61BAE3/5E61E145" Ref="R38"  Part="1" 
+F 0 "R38" H 8159 3946 50  0000 L CNN
+F 1 "2k5" H 8159 3855 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 8100 3900 50  0001 C CNN
+F 3 "~" H 8100 3900 50  0001 C CNN
+	1    8100 3900
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR?
+U 1 1 5E61E14C
+P 7650 4000
+AR Path="/5E61E14C" Ref="#PWR?"  Part="1" 
+AR Path="/5E61BAE3/5E61E14C" Ref="#PWR087"  Part="1" 
+F 0 "#PWR087" H 7650 3750 50  0001 C CNN
+F 1 "GND" H 7650 3850 50  0000 C CNN
+F 2 "" H 7650 4000 50  0000 C CNN
+F 3 "" H 7650 4000 50  0000 C CNN
+	1    7650 4000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	8850 3600 8100 3600
+Wire Wire Line
+	8100 3600 8100 3800
+Wire Wire Line
+	8100 3800 7950 3800
+Connection ~ 8100 3800
+Wire Wire Line
+	8100 4000 7650 4000
+Connection ~ 7650 4000
+$Comp
+L Device:D D16
+U 1 1 5F99F297
+P 3550 2000
+F 0 "D16" V 3504 2079 50  0000 L CNN
+F 1 "STPS1L30U" V 3595 2079 50  0000 L CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 3550 2000 50  0001 C CNN
+F 3 "~" H 3550 2000 50  0001 C CNN
+	1    3550 2000
+	0    1    1    0   
+$EndComp
+$Comp
+L power:+12V #PWR0100
+U 1 1 5F99FE19
+P 3550 1750
+F 0 "#PWR0100" H 3550 1600 50  0001 C CNN
+F 1 "+12V" H 3565 1923 50  0000 C CNN
+F 2 "" H 3550 1750 50  0001 C CNN
+F 3 "" H 3550 1750 50  0001 C CNN
+	1    3550 1750
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	3550 2250 3550 2150
+Connection ~ 3550 2250
+Wire Wire Line
+	3550 2250 3750 2250
+Wire Wire Line
+	3550 1850 3550 1750
+$Comp
+L Device:D D18
+U 1 1 5F9A063C
+P 7500 2050
+F 0 "D18" V 7454 2129 50  0000 L CNN
+F 1 "STPS1L30U" V 7545 2129 50  0000 L CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 7500 2050 50  0001 C CNN
+F 3 "~" H 7500 2050 50  0001 C CNN
+	1    7500 2050
+	0    1    1    0   
+$EndComp
+$Comp
+L power:+12V #PWR0103
+U 1 1 5F9A0642
+P 7500 1800
+F 0 "#PWR0103" H 7500 1650 50  0001 C CNN
+F 1 "+12V" H 7515 1973 50  0000 C CNN
+F 2 "" H 7500 1800 50  0001 C CNN
+F 3 "" H 7500 1800 50  0001 C CNN
+	1    7500 1800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	7500 1900 7500 1800
+$Comp
+L Device:D D17
+U 1 1 5F9A10C0
+P 3550 3400
+F 0 "D17" V 3504 3479 50  0000 L CNN
+F 1 "STPS1L30U" V 3595 3479 50  0000 L CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 3550 3400 50  0001 C CNN
+F 3 "~" H 3550 3400 50  0001 C CNN
+	1    3550 3400
+	0    1    1    0   
+$EndComp
+$Comp
+L power:+12V #PWR0102
+U 1 1 5F9A10C6
+P 3550 3150
+F 0 "#PWR0102" H 3550 3000 50  0001 C CNN
+F 1 "+12V" H 3565 3323 50  0000 C CNN
+F 2 "" H 3550 3150 50  0001 C CNN
+F 3 "" H 3550 3150 50  0001 C CNN
+	1    3550 3150
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	3550 3250 3550 3150
+$Comp
+L Device:D D19
+U 1 1 5F9A145F
+P 7500 3350
+F 0 "D19" V 7454 3429 50  0000 L CNN
+F 1 "STPS1L30U" V 7545 3429 50  0000 L CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 7500 3350 50  0001 C CNN
+F 3 "~" H 7500 3350 50  0001 C CNN
+	1    7500 3350
+	0    1    1    0   
+$EndComp
+$Comp
+L power:+12V #PWR0104
+U 1 1 5F9A1465
+P 7500 3100
+F 0 "#PWR0104" H 7500 2950 50  0001 C CNN
+F 1 "+12V" H 7515 3273 50  0000 C CNN
+F 2 "" H 7500 3100 50  0001 C CNN
+F 3 "" H 7500 3100 50  0001 C CNN
+	1    7500 3100
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	7500 3200 7500 3100
+Wire Wire Line
+	3350 3650 3550 3650
+Wire Wire Line
+	3550 3550 3550 3650
+Connection ~ 3550 3650
+Wire Wire Line
+	3550 3650 3750 3650
+Wire Wire Line
+	7250 3600 7500 3600
+Wire Wire Line
+	7500 3500 7500 3600
+Connection ~ 7500 3600
+Wire Wire Line
+	7500 3600 7650 3600
+Wire Wire Line
+	7300 2300 7500 2300
+Wire Wire Line
+	7500 2200 7500 2300
+Connection ~ 7500 2300
+Wire Wire Line
+	7500 2300 7700 2300
+$EndSCHEMATC

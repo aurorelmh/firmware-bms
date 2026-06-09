@@ -1,0 +1,9 @@
+(sym_lib_table
+  (lib (name bms-12s-rescue)(type Legacy)(uri ${KIPRJMOD}/bms-12s-rescue.lib)(options "")(descr ""))
+  (lib (name MCU_ST_STM32F41)(type Legacy)(uri ${KIPRJMOD}/lib/MCU_ST_STM32F4.lib)(options "")(descr ""))
+  (lib (name Battery_Management1)(type Legacy)(uri ${KIPRJMOD}/lib/Battery_Management.lib)(options "")(descr ""))
+  (lib (name Regulator_Switching1)(type Legacy)(uri ${KIPRJMOD}/lib/Regulator_Switching.lib)(options "")(descr ""))
+  (lib (name Diode1)(type Legacy)(uri ${KIPRJMOD}/lib/Diode.lib)(options "")(descr ""))
+  (lib (name bms-12sCustom)(type Legacy)(uri ${KIPRJMOD}/lib/bms-12sCustom.lib)(options "")(descr ""))
+  (lib (name Fec_Custom)(type Legacy)(uri ${KIPRJMOD}/lib/Fec_Custom.lib)(options "")(descr ""))
+)

@@ -1,0 +1,159 @@
+EESchema Schematic File Version 4
+LIBS:bms-12s-cache
+EELAYER 26 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 3 8
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$Comp
+L power:+5V #PWR078
+U 1 1 5E3FC0B8
+P 5900 2650
+F 0 "#PWR078" H 5900 2500 50  0001 C CNN
+F 1 "+5V" H 5900 2790 50  0000 C CNN
+F 2 "" H 5900 2650 50  0000 C CNN
+F 3 "" H 5900 2650 50  0000 C CNN
+	1    5900 2650
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:+3.3V #PWR077
+U 1 1 5E3FC0CC
+P 5700 3600
+F 0 "#PWR077" H 5700 3450 50  0001 C CNN
+F 1 "+3.3V" H 5700 3740 50  0000 C CNN
+F 2 "" H 5700 3600 50  0000 C CNN
+F 3 "" H 5700 3600 50  0000 C CNN
+	1    5700 3600
+	1    0    0    -1  
+$EndComp
+$Comp
+L bms-12s-rescue:C C48
+U 1 1 5E3FC0E0
+P 6000 3750
+F 0 "C48" H 6025 3850 50  0000 L CNN
+F 1 "1u" H 6025 3650 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 6038 3600 50  0001 C CNN
+F 3 "" H 6000 3750 50  0000 C CNN
+	1    6000 3750
+	1    0    0    -1  
+$EndComp
+$Comp
+L bms-12s-rescue:C C49
+U 1 1 5E3FC11E
+P 6150 2800
+F 0 "C49" H 6175 2900 50  0000 L CNN
+F 1 "1u" H 6175 2700 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 6188 2650 50  0001 C CNN
+F 3 "" H 6150 2800 50  0000 C CNN
+	1    6150 2800
+	1    0    0    -1  
+$EndComp
+Text HLabel 6150 3300 0    60   Input ~ 0
+TX
+Text HLabel 6150 3400 0    60   Output ~ 0
+RX
+Text HLabel 7950 3400 2    60   BiDi ~ 0
+CANH
+Text HLabel 7950 3600 2    60   BiDi ~ 0
+CANL
+$Comp
+L bms-12s-rescue:MCP2551-I_SN U6
+U 1 1 5E3FC442
+P 6900 3500
+F 0 "U6" H 6500 3850 50  0000 L CNN
+F 1 "MCP2558FD-H" H 7000 3850 50  0000 L CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 6900 3000 50  0001 C CIN
+F 3 "" H 6900 3500 50  0000 C CNN
+	1    6900 3500
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR079
+U 1 1 5E3FC54C
+P 6150 2950
+F 0 "#PWR079" H 6150 2700 50  0001 C CNN
+F 1 "GND" H 6150 2800 50  0000 C CNN
+F 2 "" H 6150 2950 50  0000 C CNN
+F 3 "" H 6150 2950 50  0000 C CNN
+	1    6150 2950
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5900 2650 6150 2650
+Wire Wire Line
+	6900 2650 6900 3100
+Connection ~ 6150 2650
+$Comp
+L bms-12s-rescue:R_Small R31
+U 1 1 5E3FC5FD
+P 7650 3500
+F 0 "R31" H 7680 3520 50  0000 L CNN
+F 1 "120" H 7680 3460 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 7650 3500 50  0001 C CNN
+F 3 "" H 7650 3500 50  0000 C CNN
+	1    7650 3500
+	1    0    0    -1  
+$EndComp
+$Comp
+L power:GND #PWR080
+U 1 1 5E3FC6B6
+P 6200 3900
+F 0 "#PWR080" H 6200 3650 50  0001 C CNN
+F 1 "GND" H 6200 3750 50  0000 C CNN
+F 2 "" H 6200 3900 50  0000 C CNN
+F 3 "" H 6200 3900 50  0000 C CNN
+	1    6200 3900
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 3700 6350 3700
+Wire Wire Line
+	6350 3700 6350 3900
+Wire Wire Line
+	6350 3900 6200 3900
+Connection ~ 6200 3900
+Wire Wire Line
+	5700 3600 6000 3600
+Connection ~ 6000 3600
+Wire Wire Line
+	6150 3300 6400 3300
+Wire Wire Line
+	6150 3400 6400 3400
+Wire Wire Line
+	7400 3400 7650 3400
+Connection ~ 7650 3400
+Wire Wire Line
+	7400 3600 7650 3600
+Connection ~ 7650 3600
+$Comp
+L power:GND #PWR081
+U 1 1 5E3FC9A3
+P 6900 3900
+F 0 "#PWR081" H 6900 3650 50  0001 C CNN
+F 1 "GND" H 6900 3750 50  0000 C CNN
+F 2 "" H 6900 3900 50  0000 C CNN
+F 3 "" H 6900 3900 50  0000 C CNN
+	1    6900 3900
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6150 2650 6900 2650
+Wire Wire Line
+	6200 3900 6000 3900
+Wire Wire Line
+	6000 3600 6400 3600
+Wire Wire Line
+	7650 3400 7950 3400
+Wire Wire Line
+	7650 3600 7950 3600
+$EndSCHEMATC

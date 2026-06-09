@@ -1,0 +1,267 @@
+EESchema Schematic File Version 4
+LIBS:bms-12s-cache
+EELAYER 26 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 4 8
+Title ""
+Date ""
+Rev ""
+Comp ""
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+Text HLabel 2750 2600 0    50   Input ~ 0
+BmsOn
+$Comp
+L Device:Q_NMOS_GDS Q2
+U 1 1 5E5345DD
+P 4600 3200
+F 0 "Q2" H 4806 3246 50  0000 L CNN
+F 1 "AUIRLR2905Z" H 4806 3155 50  0000 L CNN
+F 2 "customFootprints:TO-263-2_HandSolder" H 4800 3300 50  0001 C CNN
+F 3 "~" H 4600 3200 50  0001 C CNN
+	1    4600 3200
+	0    1    1    0   
+$EndComp
+$Comp
+L Device:C C50
+U 1 1 5E535402
+P 3750 2950
+F 0 "C50" H 3865 2996 50  0000 L CNN
+F 1 "470u" H 3865 2905 50  0000 L CNN
+F 2 "customFootprints:CP_Elec_16x16.5_Panasonic" H 3788 2800 50  0001 C CNN
+F 3 "~" H 3750 2950 50  0001 C CNN
+	1    3750 2950
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:R R34
+U 1 1 5E535488
+P 4150 3150
+F 0 "R34" H 4220 3196 50  0000 L CNN
+F 1 "2k5" H 4220 3105 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" V 4080 3150 50  0001 C CNN
+F 3 "~" H 4150 3150 50  0001 C CNN
+	1    4150 3150
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:D D14
+U 1 1 5E535A34
+P 3400 2600
+F 0 "D14" H 3400 2384 50  0000 C CNN
+F 1 "STPS1L30U" H 3400 2475 50  0000 C CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 3400 2600 50  0001 C CNN
+F 3 "~" H 3400 2600 50  0001 C CNN
+	1    3400 2600
+	-1   0    0    1   
+$EndComp
+$Comp
+L Device:D_Zener D15
+U 1 1 5E536605
+P 4150 1750
+F 0 "D15" V 4104 1829 50  0000 L CNN
+F 1 "16" V 4195 1829 50  0000 L CNN
+F 2 "Diode_SMD:D_SOD-323_HandSoldering" H 4150 1750 50  0001 C CNN
+F 3 "~" H 4150 1750 50  0001 C CNN
+	1    4150 1750
+	0    1    1    0   
+$EndComp
+$Comp
+L Device:R R33
+U 1 1 5E536653
+P 4150 2250
+F 0 "R33" H 4220 2296 50  0000 L CNN
+F 1 "40k" H 4220 2205 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" V 4080 2250 50  0001 C CNN
+F 3 "~" H 4150 2250 50  0001 C CNN
+	1    4150 2250
+	1    0    0    -1  
+$EndComp
+Text HLabel 3800 1450 0    50   Input ~ 0
+MainSwitchOut
+Wire Wire Line
+	3800 1450 4150 1450
+Wire Wire Line
+	4150 1450 4150 1600
+Wire Wire Line
+	4150 1900 4150 2000
+$Comp
+L power:GNDREF #PWR082
+U 1 1 5E53A4DE
+P 3350 3300
+F 0 "#PWR082" H 3350 3050 50  0001 C CNN
+F 1 "GNDREF" H 3355 3127 50  0000 C CNN
+F 2 "" H 3350 3300 50  0001 C CNN
+F 3 "" H 3350 3300 50  0001 C CNN
+	1    3350 3300
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	2750 2600 2950 2600
+Wire Wire Line
+	3550 2600 3650 2600
+Wire Wire Line
+	4150 3300 4400 3300
+Connection ~ 4150 3300
+$Comp
+L power:GND #PWR083
+U 1 1 5E53A7CF
+P 4950 3300
+F 0 "#PWR083" H 4950 3050 50  0001 C CNN
+F 1 "GND" H 4955 3127 50  0000 C CNN
+F 2 "" H 4950 3300 50  0001 C CNN
+F 3 "" H 4950 3300 50  0001 C CNN
+	1    4950 3300
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4800 3300 4950 3300
+Text HLabel 2750 2100 0    50   Input ~ 0
+USB_5V
+$Comp
+L Device:D D13
+U 1 1 5F9C8872
+P 3400 2100
+F 0 "D13" H 3400 1884 50  0000 C CNN
+F 1 "STPS1L30U" H 3400 1975 50  0000 C CNN
+F 2 "customFootprints:Diode_SMD_DO214AA_SMB_2.3x5.8mm_HandSolder" H 3400 2100 50  0001 C CNN
+F 3 "~" H 3400 2100 50  0001 C CNN
+	1    3400 2100
+	-1   0    0    1   
+$EndComp
+Wire Wire Line
+	2750 2100 3250 2100
+Wire Wire Line
+	3550 2100 3650 2100
+Wire Wire Line
+	3650 2100 3650 2600
+$Comp
+L Device:R_Small R32
+U 1 1 5F97D67E
+P 3050 2600
+F 0 "R32" V 2854 2600 50  0000 C CNN
+F 1 "1k" V 2945 2600 50  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 3050 2600 50  0001 C CNN
+F 3 "~" H 3050 2600 50  0001 C CNN
+	1    3050 2600
+	0    1    1    0   
+$EndComp
+Wire Wire Line
+	3150 2600 3250 2600
+Connection ~ 3650 2600
+$Comp
+L Device:R R45
+U 1 1 5F9C385C
+P 4150 2800
+F 0 "R45" H 4220 2846 50  0000 L CNN
+F 1 "2k5" H 4220 2755 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" V 4080 2800 50  0001 C CNN
+F 3 "~" H 4150 2800 50  0001 C CNN
+	1    4150 2800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4150 3000 4150 2950
+Wire Wire Line
+	4150 2600 4150 2650
+Wire Wire Line
+	4150 2600 4600 2600
+Wire Wire Line
+	4600 2600 4600 3000
+Connection ~ 4150 2600
+Wire Wire Line
+	4150 2400 4150 2600
+Wire Wire Line
+	3650 2600 3750 2600
+Wire Wire Line
+	3750 2800 3750 2600
+Wire Wire Line
+	3350 3300 3750 3300
+Connection ~ 3750 2600
+Wire Wire Line
+	3750 2600 4150 2600
+Wire Wire Line
+	3750 3100 3750 3300
+Connection ~ 3750 3300
+Wire Wire Line
+	3750 3300 4150 3300
+$Comp
+L Device:R R48
+U 1 1 5F99A9C7
+P 4950 2250
+F 0 "R48" H 5020 2296 50  0000 L CNN
+F 1 "40k" H 5020 2205 50  0000 L CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" V 4880 2250 50  0001 C CNN
+F 3 "~" H 4950 2250 50  0001 C CNN
+	1    4950 2250
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:R_Small R49
+U 1 1 5F99A9F5
+P 4950 2650
+F 0 "R49" H 4850 2750 50  0000 C CNN
+F 1 "1k" H 4845 2650 50  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 4950 2650 50  0001 C CNN
+F 3 "~" H 4950 2650 50  0001 C CNN
+	1    4950 2650
+	-1   0    0    1   
+$EndComp
+$Comp
+L Device:R_Small R50
+U 1 1 5F99AC30
+P 4950 2900
+F 0 "R50" H 4850 3000 50  0000 C CNN
+F 1 "1k" H 4845 2900 50  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 4950 2900 50  0001 C CNN
+F 3 "~" H 4950 2900 50  0001 C CNN
+	1    4950 2900
+	-1   0    0    1   
+$EndComp
+Wire Wire Line
+	4150 2000 4950 2000
+Wire Wire Line
+	4950 2000 4950 2100
+Connection ~ 4150 2000
+Wire Wire Line
+	4150 2000 4150 2100
+Wire Wire Line
+	4950 2400 4950 2450
+Wire Wire Line
+	4950 2750 4950 2800
+Wire Wire Line
+	4950 3000 4950 3300
+Connection ~ 4950 3300
+Text HLabel 5600 2450 2    50   Output ~ 0
+MSW_SENS
+Wire Wire Line
+	4950 2450 5350 2450
+Connection ~ 4950 2450
+Wire Wire Line
+	4950 2450 4950 2550
+$Comp
+L Device:C C59
+U 1 1 5F9939BF
+P 5350 2850
+F 0 "C59" H 5465 2896 50  0000 L CNN
+F 1 "100n" H 5465 2805 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.15x1.40mm_HandSolder" H 5388 2700 50  0001 C CNN
+F 3 "~" H 5350 2850 50  0001 C CNN
+	1    5350 2850
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5350 2450 5350 2700
+Connection ~ 5350 2450
+Wire Wire Line
+	5350 2450 5600 2450
+Wire Wire Line
+	5350 3000 5350 3300
+Wire Wire Line
+	4950 3300 5350 3300
+$EndSCHEMATC
