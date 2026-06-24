@@ -219,9 +219,9 @@ int main(void) {
 
 	for (;;) {
 		LED_GREEN_OFF();
-		chThdSleepMilliseconds(500);
+		chThdSleepMilliseconds(800);
 		LED_GREEN_ON();
-		chThdSleepMilliseconds(500);
+		chThdSleepMilliseconds(200);
 
 		//	app_uartcomm_send_packet((unsigned char *) buf, 5);
 	}
