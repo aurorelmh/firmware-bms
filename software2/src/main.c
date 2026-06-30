@@ -19,6 +19,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
+#include "error_bms.h"
+//#include "uart_bms.h"
+
 /** @addtogroup STM32F0xx_HAL_Demonstrations
  * @{
  */
@@ -31,9 +34,13 @@
 uint8_t BlinkSpeed = 0;
 #endif
 
+UART_HandleTypeDef UartHandle;
+__IO ITStatus UartReady = RESET;
+
+char *aTxBuffer = "Hello\r\n";
+
 /* Private function prototypes -----------------------------------------------*/
 static void SystemClock_Config(void);
-static void Error_Handler(void);
 
 /* Private functions ---------------------------------------------------------*/
 
@@ -58,14 +65,37 @@ int main(void) {
 	/* Configure the system clock to have a system clock = 48 Mhz */
 	SystemClock_Config();
 
+//	USART1_UART_Init();
+
 #ifdef BOARD_BMS12S
 	BoardBMS12S_LED_Init();
+
+	UartHandle.Instance = USARTx;
+
+	UartHandle.Init.BaudRate = 115200;
+	UartHandle.Init.WordLength = UART_WORDLENGTH_8B;
+	UartHandle.Init.StopBits = UART_STOPBITS_1;
+	UartHandle.Init.Parity = UART_PARITY_NONE;
+	UartHandle.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+	UartHandle.Init.Mode = UART_MODE_TX_RX;
+	UartHandle.Init.OverSampling = UART_OVERSAMPLING_16;
+
+	if (HAL_UART_Init(&UartHandle) != HAL_OK) {
+		Error_Handler();
+	}
 
 	while (1) {
 		BoardMBS12S_LED_G_On();
 		HAL_Delay(500);
 		BoardMBS12S_LED_G_Off();
 		HAL_Delay(500);
+
+		if (HAL_UART_Transmit_DMA(&UartHandle, (uint8_t*) aTxBuffer,
+				sizeof(aTxBuffer)) != HAL_OK) {
+			Error_Handler();
+		}
+
+//		UART_SendString("Hello\r\n");
 	}
 #else
 	// TODO For discovery board
@@ -89,25 +119,25 @@ int main(void) {
  */
 
 /**
-  * @brief  System Clock Configuration
-  *         The system Clock is configured as follow :
-  *            System Clock source            = PLL (HSE)
-  *            SYSCLK(Hz)                     = 168000000
-  *            HCLK(Hz)                       = 168000000
-  *            AHB Prescaler                  = 1
-  *            APB1 Prescaler                 = 4
-  *            APB2 Prescaler                 = 2
-  *            HSE Frequency(Hz)              = 8000000
-  *            PLL_M                          = 8
-  *            PLL_N                          = 336
-  *            PLL_P                          = 2
-  *            PLL_Q                          = 7
-  *            VDD(V)                         = 3.3
-  *            Main regulator output voltage  = Scale1 mode
-  *            Flash Latency(WS)              = 5
-  * @param  None
-  * @retval None
-  */
+ * @brief  System Clock Configuration
+ *         The system Clock is configured as follow :
+ *            System Clock source            = PLL (HSE)
+ *            SYSCLK(Hz)                     = 168000000
+ *            HCLK(Hz)                       = 168000000
+ *            AHB Prescaler                  = 1
+ *            APB1 Prescaler                 = 4
+ *            APB2 Prescaler                 = 2
+ *            HSE Frequency(Hz)              = 8000000
+ *            PLL_M                          = 8
+ *            PLL_N                          = 336
+ *            PLL_P                          = 2
+ *            PLL_Q                          = 7
+ *            VDD(V)                         = 3.3
+ *            Main regulator output voltage  = Scale1 mode
+ *            Flash Latency(WS)              = 5
+ * @param  None
+ * @retval None
+ */
 static void SystemClock_Config(void) {
 //	RCC_ClkInitTypeDef RCC_ClkInitStruct;
 //	RCC_OscInitTypeDef RCC_OscInitStruct;
@@ -132,7 +162,6 @@ static void SystemClock_Config(void) {
 //	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_1) != HAL_OK) {
 //		Error_Handler();
 //	}
-
 
 	RCC_ClkInitTypeDef RCC_ClkInitStruct;
 	RCC_OscInitTypeDef RCC_OscInitStruct;
@@ -172,17 +201,6 @@ static void SystemClock_Config(void) {
 		__HAL_FLASH_PREFETCH_BUFFER_ENABLE();
 	}
 
-}
-
-/**
- * @brief  This function is executed in case of error occurrence.
- * @param  None
- * @retval None
- */
-static void Error_Handler(void) {
-	/* User may add here some code to deal with this error */
-	while (1) {
-	}
 }
 
 #ifdef  USE_FULL_ASSERT
