@@ -90,9 +90,19 @@ int main(void) {
 		BoardMBS12S_LED_G_Off();
 		HAL_Delay(500);
 
-		if (HAL_UART_Transmit_IT(&UartHandle, (uint8_t*) aTxBuffer, 4)
-				!= HAL_OK) {
+//		if (HAL_UART_Transmit_IT(&UartHandle, (uint8_t*) aTxBuffer, 4)
+//				!= HAL_OK) {
+		if (HAL_UART_Transmit(&UartHandle, (uint8_t*) aTxBuffer, 4u, 100u)
+						!= HAL_OK) {
 			Error_Handler();
+		}
+		else {
+			for(uint8_t i = 0 ; i < 5 ; i++){
+				BoardMBS12S_LED_G_On();
+				HAL_Delay(50);
+				BoardMBS12S_LED_G_Off();
+				HAL_Delay(50);
+			}
 		}
 
 //		HAL_Delay(1000);
