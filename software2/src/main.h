@@ -21,7 +21,7 @@
 #define __MAIN_H
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32f4xx_hal_conf.h"
+#include "stm32f4xx_hal.h"
 
 #ifdef BOARD_BMS12S
 #include "stm32f405_bms12s.h"

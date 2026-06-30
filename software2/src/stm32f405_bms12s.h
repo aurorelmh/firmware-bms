@@ -3,7 +3,7 @@
 #ifndef STM32F405_BMS12S
 #define STM32F405_BMS12S
 
-#include "stm32f4xx_hal_conf.h"
+#include "stm32f4xx_hal.h"
 
 #define LED_G_GPIO_PIN				GPIO_PIN_1
 #define LED_G_GPIO_PORT				GPIOC

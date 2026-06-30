@@ -1,6 +1,6 @@
 /**
   ******************************************************************************
-  * @file    Demonstrations/Src/stm32f4xx_it.c 
+  * @file    UART/UART_TwoBoards_ComDMA/Src/stm32f4xx_it.c 
   * @author  MCD Application Team
   * @brief   Main Interrupt Service Routines.
   *          This file provides template for all exceptions handler and 
@@ -22,11 +22,11 @@
 #include "main.h"
 #include "stm32f4xx_it.h"
    
-/** @addtogroup STM32F4xx_HAL_Applications
+/** @addtogroup STM32F4xx_HAL_Examples
   * @{
   */
 
-/** @addtogroup Demo
+/** @addtogroup UART_TwoBoards_ComDMA
   * @{
   */
 
@@ -34,7 +34,9 @@
 /* Private define ------------------------------------------------------------*/
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
-extern PCD_HandleTypeDef hpcd;
+/* UART handler declared in "main.c" file */
+extern UART_HandleTypeDef UartHandle;
+
 /* Private function prototypes -----------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
 
@@ -43,7 +45,7 @@ extern PCD_HandleTypeDef hpcd;
 /******************************************************************************/
 
 /**
-  * @brief   This function handles NMI exception.
+  * @brief  This function handles NMI exception.
   * @param  None
   * @retval None
   */
@@ -138,40 +140,53 @@ void PendSV_Handler(void)
 void SysTick_Handler(void)
 {
   HAL_IncTick();
-  
-  /* Call user callback */
-  HAL_SYSTICK_IRQHandler();
-  
 }
 
 /******************************************************************************/
 /*                 STM32F4xx Peripherals Interrupt Handlers                   */
-/*  Add here the Interrupt Handler for the used peripheral(s) , for the  */
+/*  Add here the Interrupt Handler for the used peripheral(s) (PPP), for the  */
 /*  available peripheral interrupt handler's name please refer to the startup */
-/*  file (startup_stm32f407xx.s).                                               */
+/*  file (startup_stm32f4xx.s).                                               */
 /******************************************************************************/
 
 /**
-  * @brief  This function handles External line 0 interrupt request.
+  * @brief  This function handles DMA RX interrupt request.  
   * @param  None
-  * @retval None
+  * @retval None   
   */
-void EXTI0_IRQHandler(void)
+void USARTx_DMA_RX_IRQHandler(void)
 {
-  HAL_GPIO_EXTI_IRQHandler(KEY_BUTTON_PIN);
+  HAL_DMA_IRQHandler(UartHandle.hdmarx);
 }
 
 /**
-  * @brief  OTG_FS_IRQHandler
-  *          This function handles USB-On-The-Go FS global interrupt request.
-  *          requests.
+  * @brief  This function handles DMA TX interrupt request.
+  * @param  None
+  * @retval None   
+  */
+void USARTx_DMA_TX_IRQHandler(void)
+{
+  HAL_DMA_IRQHandler(UartHandle.hdmatx);
+}
+
+/**
+  * @brief  This function handles USARTx interrupt request.
   * @param  None
   * @retval None
   */
-void OTG_FS_IRQHandler(void)
+void USARTx_IRQHandler(void)
 {
-   HAL_PCD_IRQHandler(&hpcd);
+  HAL_UART_IRQHandler(&UartHandle);
 }
+
+/**
+  * @brief  This function handles PPP interrupt request.
+  * @param  None
+  * @retval None
+  */
+/*void PPP_IRQHandler(void)
+{
+}*/
 
 /**
   * @}
