@@ -10,8 +10,11 @@
  */
 void Error_Handler() {
 	/* User may add here some code to deal with this error */
-	BoardMBS12S_LED_R_On();
 
 	while (1) {
+		BoardMBS12S_LED_R_On();
+		HAL_Delay(50);
+		BoardMBS12S_LED_R_Off();
+		HAL_Delay(450);
 	}
 }

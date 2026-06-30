@@ -35,7 +35,7 @@ uint8_t BlinkSpeed = 0;
 #endif
 
 UART_HandleTypeDef UartHandle;
-__IO ITStatus UartReady = RESET;
+//__IO ITStatus UartReady = RESET;
 
 char *aTxBuffer = "Hello\r\n";
 
@@ -72,7 +72,7 @@ int main(void) {
 
 	UartHandle.Instance = USARTx;
 
-	UartHandle.Init.BaudRate = 115200;
+	UartHandle.Init.BaudRate = 38400;
 	UartHandle.Init.WordLength = UART_WORDLENGTH_8B;
 	UartHandle.Init.StopBits = UART_STOPBITS_1;
 	UartHandle.Init.Parity = UART_PARITY_NONE;
@@ -94,6 +94,18 @@ int main(void) {
 				sizeof(aTxBuffer)) != HAL_OK) {
 			Error_Handler();
 		}
+
+//		HAL_Delay(1000);
+//		BoardMBS12S_LED_G_On();
+//
+//		if (HAL_UART_Transmit_DMA(&UartHandle, (uint8_t*) aTxBuffer,
+//				sizeof(aTxBuffer)) != HAL_OK) {
+//			Error_Handler();
+//		}
+//
+//		while(1){
+//			HAL_Delay(200);
+//		}
 
 //		UART_SendString("Hello\r\n");
 	}

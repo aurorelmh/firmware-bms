@@ -54,7 +54,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef *huart)
   static DMA_HandleTypeDef hdma_rx;
   
   GPIO_InitTypeDef  GPIO_InitStruct;
-  
+
   /*##-1- Enable peripherals and GPIO Clocks #################################*/
   /* Enable GPIO TX/RX clock */
   USARTx_TX_GPIO_CLK_ENABLE();
@@ -77,7 +77,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef *huart)
   /* UART RX GPIO pin configuration  */
   GPIO_InitStruct.Pin = USARTx_RX_PIN;
   GPIO_InitStruct.Alternate = USARTx_RX_AF;
-    
+
   HAL_GPIO_Init(USARTx_RX_GPIO_PORT, &GPIO_InitStruct);
     
   /*##-3- Configure the DMA streams ##########################################*/
