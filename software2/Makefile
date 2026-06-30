@@ -22,7 +22,8 @@ LINKER_SCRIPT ?= STM32F405xG.ld
 MAPPED_DEVICE = STM32F405xx
 
 # This file should be in /usr/share/openocd/scripts/target
-OPEN_OCD_CONFIG_FILE = stm32f4x.cfg
+#OPEN_OCD_CONFIG_FILE = stm32f4discovery.cfg
+OPEN_OCD_CONFIG_FILE = /usr/share/openocd/scripts/board/stm32f4discovery.cfg
 else
 # TODO adapt this in case we want to use the Discovery board
 #LINKER_SCRIPT = STM32F051x8.ld
