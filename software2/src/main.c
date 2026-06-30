@@ -37,7 +37,7 @@ uint8_t BlinkSpeed = 0;
 UART_HandleTypeDef UartHandle;
 //__IO ITStatus UartReady = RESET;
 
-char *aTxBuffer = "Hello\r\n";
+char *aTxBuffer = "Abcd";
 
 /* Private function prototypes -----------------------------------------------*/
 static void SystemClock_Config(void);
@@ -72,7 +72,7 @@ int main(void) {
 
 	UartHandle.Instance = USARTx;
 
-	UartHandle.Init.BaudRate = 38400;
+	UartHandle.Init.BaudRate = 9600;
 	UartHandle.Init.WordLength = UART_WORDLENGTH_8B;
 	UartHandle.Init.StopBits = UART_STOPBITS_1;
 	UartHandle.Init.Parity = UART_PARITY_NONE;
@@ -90,8 +90,8 @@ int main(void) {
 		BoardMBS12S_LED_G_Off();
 		HAL_Delay(500);
 
-		if (HAL_UART_Transmit_DMA(&UartHandle, (uint8_t*) aTxBuffer,
-				sizeof(aTxBuffer)) != HAL_OK) {
+		if (HAL_UART_Transmit_IT(&UartHandle, (uint8_t*) aTxBuffer, 4)
+				!= HAL_OK) {
 			Error_Handler();
 		}
 
@@ -195,7 +195,9 @@ static void SystemClock_Config(void) {
 	RCC_OscInitStruct.PLL.PLLN = 336;
 	RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2;
 	RCC_OscInitStruct.PLL.PLLQ = 7;
-	HAL_RCC_OscConfig(&RCC_OscInitStruct);
+	if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
+		Error_Handler();
+	}
 
 	/* Select PLL as system clock source and configure the HCLK, PCLK1 and PCLK2
 	 clocks dividers */
@@ -205,7 +207,9 @@ static void SystemClock_Config(void) {
 	RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
 	RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
 	RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
-	HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5);
+	if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5) != HAL_OK) {
+		Error_Handler();
+	}
 
 	/* STM32F405x/407x/415x/417x Revision Z and upper devices: prefetch is supported  */
 	if (HAL_GetREVID() >= 0x1001) {
