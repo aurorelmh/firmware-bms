@@ -35,7 +35,7 @@
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* UART handler declared in "main.c" file */
-extern UART_HandleTypeDef UartHandle;
+extern UART_HandleTypeDef uartHandle;
 /* Private function prototypes -----------------------------------------------*/
 /* Private functions ---------------------------------------------------------*/
 
@@ -156,7 +156,7 @@ void SysTick_Handler(void)
   */
 void USARTx_IRQHandler(void)
 {
-  HAL_UART_IRQHandler(& UartHandle);
+  HAL_UART_IRQHandler(& uartHandle);
 }
 
 
