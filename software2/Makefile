@@ -2,8 +2,8 @@
 # User config
 ####################
 
-TARGET_BOARD = BMS12S
-# TARGET_BOARD = DISCOVERY
+#TARGET_BOARD = BMS12S
+TARGET_BOARD = DISCOVERY
 
 SRC_FOLDER = ./src
 USE_ST_HAL = true
@@ -19,11 +19,9 @@ LINKER_SCRIPT ?= STM32F405xG.ld
 MAPPED_DEVICE = STM32F405xx
 
 else
-# TODO adapt this in case we want to use the Discovery board
 LINKER_SCRIPT = STM32F401xC.ld
 
 MAPPED_DEVICE = STM32F401xC
-#MAPPED_DEVICE = STM32F401xE
 endif
 
 # This file should be in /usr/share/openocd/scripts/target
