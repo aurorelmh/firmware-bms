@@ -67,26 +67,37 @@ int main(void) {
 
 //	USART1_UART_Init();
 
-
 	BoardBMS12S_LED_Init();
 
-	while (1) {
+#ifdef BOARD_BMS12S
+	for (uint8_t i = 0u; i < 4; i++) {
+		BoardMBS12S_LED_G_On();
+		BoardMBS12S_LED_R_Off();
+		HAL_Delay(250);
+		BoardMBS12S_LED_G_Off();
+		BoardMBS12S_LED_R_On();
+		HAL_Delay(250);
+	}
+	BoardMBS12S_LED_R_Off();
+#else
+	for (uint8_t i = 0u; i < 2; i++) {
 		BoardMBS12S_LED_G_On();
 		BoardMBS12S_LED_B_Off();
-		HAL_Delay(500);
+		HAL_Delay(250);
 		BoardMBS12S_LED_G_Off();
 		BoardMBS12S_LED_O_On();
-		HAL_Delay(500);
+		HAL_Delay(250);
 		BoardMBS12S_LED_O_Off();
 		BoardMBS12S_LED_R_On();
-		HAL_Delay(500);
+		HAL_Delay(250);
 		BoardMBS12S_LED_R_Off();
 		BoardMBS12S_LED_B_On();
-		HAL_Delay(500);
+		HAL_Delay(250);
 	}
+	BoardMBS12S_LED_B_Off();
+#endif /* BOARD_BMS12S */
 
 
-#ifdef BOARD_BMS12S
 	uartHandle.Instance = USART1;
 	uartHandle.Init.BaudRate = 9600;
 	uartHandle.Init.WordLength = UART_WORDLENGTH_8B;
@@ -108,7 +119,7 @@ int main(void) {
 		BoardMBS12S_LED_R_Off();
 		BoardMBS12S_LED_G_Off();
 	}
-
+//#ifdef BOARD_BMS12S
 //	while (1) {
 //		BoardMBS12S_LED_G_On();
 //		HAL_Delay(500);
@@ -118,9 +129,9 @@ int main(void) {
 
 	while (1) {
 		BoardMBS12S_LED_G_On();
-		HAL_Delay(200);
+		HAL_Delay(100);
 		BoardMBS12S_LED_G_Off();
-		HAL_Delay(800);
+		HAL_Delay(900);
 
 		if (HAL_UART_Transmit_IT(&uartHandle, (uint8_t*) aTxBuffer, 4)
 				!= HAL_OK) {
@@ -157,9 +168,12 @@ int main(void) {
 
 //		UART_SendString("Hello\r\n");
 	}
-#else
-	// TODO For discovery board
-#endif
+//#else
+//	// TODO For discovery board
+//	while(1){
+//		HAL_Delay(10);
+//	}
+//#endif
 }
 
 // We can test if the callback gets called
@@ -406,33 +420,33 @@ static void SystemClock_Config(void) {
 //	}
 
 #else
-	  // Enable Power Control clock
-	  __PWR_CLK_ENABLE();
+	// Enable Power Control clock
+	__PWR_CLK_ENABLE()
+	;
 
-	  // The voltage scaling allows optimizing the power consumption when the
-	  // device is clocked below the maximum system frequency, to update the
-	  // voltage scaling value regarding system frequency refer to product
-	  // datasheet.
-	  __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+	// The voltage scaling allows optimizing the power consumption when the
+	// device is clocked below the maximum system frequency, to update the
+	// voltage scaling value regarding system frequency refer to product
+	// datasheet.
+	__HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
 
+	RCC_OscInitTypeDef RCC_OscInitStruct;
 
-	  RCC_OscInitTypeDef RCC_OscInitStruct;
-
-	#if defined(HSE_VALUE) && (HSE_VALUE != 0)
-	  // Enable HSE Oscillator and activate PLL with HSE as source.
-	  // This is tuned for STM32F4-DISCOVERY; update it for your board.
-	  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
-	  RCC_OscInitStruct.HSEState = RCC_HSE_ON;
-	  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-	  // This assumes the HSE_VALUE is a multiple of 1 MHz. If this is not
-	  // your case, you have to recompute these PLL constants.
-	  // TEST
+#if defined(HSE_VALUE) && (HSE_VALUE != 0)
+	// Enable HSE Oscillator and activate PLL with HSE as source.
+	// This is tuned for STM32F4-DISCOVERY; update it for your board.
+	RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
+	RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+	RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
+	// This assumes the HSE_VALUE is a multiple of 1 MHz. If this is not
+	// your case, you have to recompute these PLL constants.
+	// TEST
 	//  RCC_OscInitStruct.PLL.PLLM = (HSE_VALUE/1000000u);
 	//  RCC_OscInitStruct.PLL.PLLM = 8;
-	  // TEST
-	  RCC_OscInitStruct.PLL.PLLM = 8;
+	// TEST
+	RCC_OscInitStruct.PLL.PLLM = 8;
 
-	#else
+#else
 	  // Use HSI and activate PLL with HSI as source.
 	  // This is tuned for NUCLEO-F411; update it for your board.
 	  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
@@ -445,8 +459,8 @@ static void SystemClock_Config(void) {
 	  RCC_OscInitStruct.PLL.PLLM = (HSI_VALUE/1000000u);
 	#endif
 
-	  RCC_OscInitStruct.PLL.PLLN = 336;
-	#if defined(STM32F401xC) || defined(STM32F401xE) || defined(STM32F411xE)
+	RCC_OscInitStruct.PLL.PLLN = 336;
+#if defined(STM32F401xC) || defined(STM32F401xE) || defined(STM32F411xE)
 	  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV4; /* 84 MHz */
 	#elif defined(STM32F427xx) || defined(STM32F437xx) || defined(STM32F429xx) || defined(STM32F439xx)
 	  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2; /* 168 MHz */
@@ -455,35 +469,35 @@ static void SystemClock_Config(void) {
 	#elif defined(STM32F446xx)
 	  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV2; /* 168 MHz */
 	#else
-	  RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV4; /* 84 MHz, conservative */
-	#endif
-	  RCC_OscInitStruct.PLL.PLLQ = 7; /* To make USB work. */
-	  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
-	  HAL_RCC_OscConfig(&RCC_OscInitStruct);
+	RCC_OscInitStruct.PLL.PLLP = RCC_PLLP_DIV4; /* 84 MHz, conservative */
+#endif
+	RCC_OscInitStruct.PLL.PLLQ = 7; /* To make USB work. */
+	RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+	HAL_RCC_OscConfig(&RCC_OscInitStruct);
 
-	  RCC_ClkInitTypeDef RCC_ClkInitStruct;
-	  // Select PLL as system clock source and configure the HCLK, PCLK1 and PCLK2
-	  // clocks dividers
-	  RCC_ClkInitStruct.ClockType = (RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK
-	      | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2);
-	  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
-	#if defined(STM32F401xC) || defined(STM32F401xE) || defined(STM32F411xE)
+	RCC_ClkInitTypeDef RCC_ClkInitStruct;
+	// Select PLL as system clock source and configure the HCLK, PCLK1 and PCLK2
+	// clocks dividers
+	RCC_ClkInitStruct.ClockType = (RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_HCLK
+			| RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2);
+	RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+#if defined(STM32F401xC) || defined(STM32F401xE) || defined(STM32F411xE)
 	  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
 	  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
 	  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
 	  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
 	#else
-	  // This is expected to work for most large cores.
-	  // Check and update it for your own configuration.
-	  RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
-	  RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
-	  RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
-	  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5);
-	#endif
+	// This is expected to work for most large cores.
+	// Check and update it for your own configuration.
+	RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
+	RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
+	RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
+	HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5);
+#endif
 
-	  HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
+	HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq() / 1000);
 
-	  HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
+	HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
 #endif /* BOARD_BMS12S */
 
 }
