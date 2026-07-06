@@ -98,7 +98,7 @@ int main(void) {
 #endif /* BOARD_BMS12S */
 
 
-	uartHandle.Instance = USART2;
+	uartHandle.Instance = USARTx;
 	uartHandle.Init.BaudRate = 9600;
 	uartHandle.Init.WordLength = UART_WORDLENGTH_8B;
 	uartHandle.Init.StopBits = UART_STOPBITS_1;
@@ -119,13 +119,6 @@ int main(void) {
 		BoardMBS12S_LED_R_Off();
 		BoardMBS12S_LED_G_Off();
 	}
-//#ifdef BOARD_BMS12S
-//	while (1) {
-//		BoardMBS12S_LED_G_On();
-//		HAL_Delay(500);
-//		BoardMBS12S_LED_G_Off();
-//		HAL_Delay(500);
-//	}
 
 	while (1) {
 		BoardMBS12S_LED_G_On();
@@ -227,7 +220,7 @@ int main(void) {
  */
 static void SystemClock_Config(void) {
 
-#ifdef BOARD_BMS12S
+#ifdef UNDEFINED //BOARD_BMS12S
 //	RCC_ClkInitTypeDef RCC_ClkInitStruct;
 //	RCC_OscInitTypeDef RCC_OscInitStruct;
 //
