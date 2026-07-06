@@ -72,11 +72,17 @@ int main(void) {
 
 	while (1) {
 		BoardMBS12S_LED_G_On();
-		BoardMBS12S_LED_R_Off();
-		HAL_Delay(2000);
+		BoardMBS12S_LED_B_Off();
+		HAL_Delay(500);
 		BoardMBS12S_LED_G_Off();
+		BoardMBS12S_LED_O_On();
+		HAL_Delay(500);
+		BoardMBS12S_LED_O_Off();
 		BoardMBS12S_LED_R_On();
-		HAL_Delay(2000);
+		HAL_Delay(500);
+		BoardMBS12S_LED_R_Off();
+		BoardMBS12S_LED_B_On();
+		HAL_Delay(500);
 	}
 
 
