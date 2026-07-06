@@ -65,8 +65,6 @@ int main(void) {
 	/* Configure the system clock to have a system clock = 48 Mhz */
 	SystemClock_Config();
 
-//	USART1_UART_Init();
-
 	BoardBMS12S_LED_Init();
 
 #ifdef BOARD_BMS12S
@@ -140,33 +138,7 @@ int main(void) {
 			}
 		}
 
-//		while (1) {
-//			BoardMBS12S_LED_G_On();
-//			HAL_Delay(500);
-//			BoardMBS12S_LED_G_Off();
-//			HAL_Delay(500);
-//		}
-
-//		HAL_Delay(1000);
-//		BoardMBS12S_LED_G_On();
-//
-//		if (HAL_UART_Transmit_DMA(&UartHandle, (uint8_t*) aTxBuffer,
-//				sizeof(aTxBuffer)) != HAL_OK) {
-//			Error_Handler();
-//		}
-//
-//		while(1){
-//			HAL_Delay(200);
-//		}
-
-//		UART_SendString("Hello\r\n");
 	}
-//#else
-//	// TODO For discovery board
-//	while(1){
-//		HAL_Delay(10);
-//	}
-//#endif
 }
 
 // We can test if the callback gets called
