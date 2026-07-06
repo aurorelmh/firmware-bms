@@ -65,7 +65,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef *huart)
   GPIO_InitStruct.Pull      = GPIO_NOPULL;
   GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
   // Alternate function should be AF7 (datasheet page 62)
-  GPIO_InitStruct.Alternate = USARTx_TX_AF;
+  GPIO_InitStruct.Alternate = USARTx_TX_RX_AF;
   
   HAL_GPIO_Init(USARTx_TX_GPIO_PORT, &GPIO_InitStruct);
     

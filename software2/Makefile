@@ -5,11 +5,8 @@
 TARGET_BOARD = BMS12S
 # TARGET_BOARD = DISCOVERY
 
-#SRC_FOLDER = ./src.old
 SRC_FOLDER = ./src
 USE_ST_HAL = true
-
-#LINKER_SCRIPT = STM32F030F4P6_exp_FLASH.ld
 
 ####################
 
@@ -21,17 +18,16 @@ LINKER_SCRIPT ?= STM32F405xG.ld
 # Note: from smt32f4xx.h
 MAPPED_DEVICE = STM32F405xx
 
-# This file should be in /usr/share/openocd/scripts/target
-#OPEN_OCD_CONFIG_FILE = stm32f4discovery.cfg
-OPEN_OCD_CONFIG_FILE = /usr/share/openocd/scripts/board/stm32f4discovery.cfg
 else
 # TODO adapt this in case we want to use the Discovery board
-#LINKER_SCRIPT = STM32F051x8.ld
+LINKER_SCRIPT = STM32F401xC.ld
 
-#MAPPED_DEVICE = STM32F051x8
-
-#OPEN_OCD_CONFIG_FILE = board/stm32f0discovery.cfg
+MAPPED_DEVICE = STM32F401xC
+#MAPPED_DEVICE = STM32F401xE
 endif
+
+# This file should be in /usr/share/openocd/scripts/target
+OPEN_OCD_CONFIG_FILE = /usr/share/openocd/scripts/board/stm32f4discovery.cfg
 
 FLASH  = 0x08000000
 
