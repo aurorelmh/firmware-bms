@@ -98,7 +98,7 @@ int main(void) {
 #endif /* BOARD_BMS12S */
 
 
-	uartHandle.Instance = USART1;
+	uartHandle.Instance = USART2;
 	uartHandle.Init.BaudRate = 9600;
 	uartHandle.Init.WordLength = UART_WORDLENGTH_8B;
 	uartHandle.Init.StopBits = UART_STOPBITS_1;
