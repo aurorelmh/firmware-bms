@@ -46,7 +46,6 @@
 #define USARTx_TX_RX_AF                  GPIO_AF7_USART2
 #define USARTx_RX_PIN                    GPIO_PIN_3
 #define USARTx_RX_GPIO_PORT              GPIOA 
-//#define USARTx_RX_AF                     GPIO_AF7_USART1
 
 /* Definition for USARTx's NVIC */
 #define USARTx_IRQn                      USART2_IRQn
