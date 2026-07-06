@@ -24,7 +24,8 @@ LINKER_SCRIPT = STM32F401VCTx_FLASH.ld
 
 MAPPED_DEVICE = STM32F401xC
 
-OBJ_STARTUP_FILE_NAME = startup_stm32f401xc.s
+DEVICE_STARTUP ?= $(STARTUP_FOLDER)/startup_stm32f401xc.s
+OBJ_STARTUP_FILE_NAME = startup_stm32f401xc.o
 endif
 
 # This file should be in /usr/share/openocd/scripts/target
@@ -139,7 +140,7 @@ GCC_FLAGS += -I$(SRC_FOLDER)
 LD_FLAGS = -Xlinker --gc-sections -Xlinker --print-memory-usage
 
 # Startup file
-DEVICE_STARTUP = $(STARTUP_FOLDER)/$(MAPPED_DEVICE).s
+DEVICE_STARTUP ?= $(STARTUP_FOLDER)/$(MAPPED_DEVICE).s
 
 # Include the CMSIS files, using the HAL implies using the CMSIS
 ifneq (,$(or USE_ST_CMSIS, USE_ST_HAL))

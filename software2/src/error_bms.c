@@ -1,7 +1,7 @@
 
-#ifdef BOARD_BMS12S
+//#ifdef BOARD_BMS12S
 #include "stm32f405_bms12s.h"
-#endif
+//#endif
 
 /**
  * @brief  This function is executed in case of error occurrence.

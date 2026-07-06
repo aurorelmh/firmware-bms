@@ -23,9 +23,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f4xx_hal.h"
 
-#ifdef BOARD_BMS12S
+//#ifdef BOARD_BMS12S
 #include "stm32f405_bms12s.h"
-#endif
+//#endif
 
 /* Exported types ------------------------------------------------------------*/
 /* Exported constants --------------------------------------------------------*/
