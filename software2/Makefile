@@ -19,9 +19,12 @@ LINKER_SCRIPT ?= STM32F405xG.ld
 MAPPED_DEVICE = STM32F405xx
 
 else
-LINKER_SCRIPT = STM32F401xC.ld
+#LINKER_SCRIPT = STM32F401xC.ld
+LINKER_SCRIPT = STM32F401VCTx_FLASH.ld
 
 MAPPED_DEVICE = STM32F401xC
+
+OBJ_STARTUP_FILE_NAME = startup_stm32f401xc.s
 endif
 
 # This file should be in /usr/share/openocd/scripts/target
