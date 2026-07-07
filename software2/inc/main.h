@@ -22,6 +22,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32f4xx_hal.h"
+#include "uart_bms.h"
 
 //#ifdef BOARD_BMS12S
 #include "stm32f405_bms12s.h"

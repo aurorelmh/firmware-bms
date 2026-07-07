@@ -18,10 +18,6 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "string.h"
-
-#include "error_bms.h"
-//#include "uart_bms.h"
 
 /** @addtogroup STM32F0xx_HAL_Demonstrations
  * @{
@@ -96,27 +92,8 @@ int main(void) {
 	BoardBMS12S_LED_B_Off();
 #endif /* BOARD_BMS12S */
 
-	uartHandle.Instance = USARTx;
-	uartHandle.Init.BaudRate = 9600;
-	uartHandle.Init.WordLength = UART_WORDLENGTH_8B;
-	uartHandle.Init.StopBits = UART_STOPBITS_1;
-	uartHandle.Init.Parity = UART_PARITY_NONE;
-	uartHandle.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-	uartHandle.Init.Mode = UART_MODE_TX_RX;
-	uartHandle.Init.OverSampling = UART_OVERSAMPLING_16;
-
-	if (HAL_UART_Init(&uartHandle) != HAL_OK) {
-		Error_Handler();
-	}
-
-	HAL_Delay(20);
-	if(uartHandle.gState == HAL_UART_STATE_READY) {
-		BoardBMS12S_LED_G_On();
-		BoardBMS12S_LED_R_On();
-		HAL_Delay(1000);
-		BoardBMS12S_LED_R_Off();
-		BoardBMS12S_LED_G_Off();
-	}
+	BoardBMS12S_UART_Start(&uartHandle);
+	HAL_Delay(200);
 
 	while (1) {
 		BoardBMS12S_LED_G_On();
@@ -124,19 +101,7 @@ int main(void) {
 		BoardBMS12S_LED_G_Off();
 		HAL_Delay(900);
 
-		if (HAL_UART_Transmit_IT(&uartHandle, (uint8_t*) aTxBuffer, strlen(aTxBuffer))
-				!= HAL_OK) {
-//		if (HAL_UART_Transmit(&UartHandle, (uint8_t*) aTxBuffer, 4u, 100u)
-//						!= HAL_OK) {
-			Error_Handler();
-		} else {
-			for (uint8_t i = 0; i < 3; i++) {
-				BoardBMS12S_LED_G_On();
-				HAL_Delay(50);
-				BoardBMS12S_LED_G_Off();
-				HAL_Delay(50);
-			}
-		}
+		BoardBMS12S_UART_Send(&uartHandle, aTxBuffer);
 
 	}
 }
