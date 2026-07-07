@@ -3,7 +3,7 @@
 ####################
 
 TARGET_BOARD = BMS12S
-#TARGET_BOARD = DISCOVERY
+# TARGET_BOARD = DISCOVERY
 
 SRC_FOLDER = ./src
 USE_ST_HAL = true

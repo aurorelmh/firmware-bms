@@ -26,25 +26,24 @@
 #endif /* BOARD_BMS12S */
 
 
-
 void BoardBMS12S_LED_Init();
 
-void BoardMBS12S_LED_G_On();
+void BoardBMS12S_LED_G_On();
 
-void BoardMBS12S_LED_G_Off();
+void BoardBMS12S_LED_G_Off();
 
-void BoardMBS12S_LED_R_On();
+void BoardBMS12S_LED_R_On();
 
-void BoardMBS12S_LED_R_Off();
+void BoardBMS12S_LED_R_Off();
 
 #ifndef BOARD_BMS12S
-void BoardMBS12S_LED_O_On();
+void BoardBMS12S_LED_O_On();
 
-void BoardMBS12S_LED_O_Off();
+void BoardBMS12S_LED_O_Off();
 
-void BoardMBS12S_LED_B_On();
+void BoardBMS12S_LED_B_On();
 
-void BoardMBS12S_LED_B_Off();
+void BoardBMS12S_LED_B_Off();
 #endif
 
 #endif /* STM32F405_BMS12S */

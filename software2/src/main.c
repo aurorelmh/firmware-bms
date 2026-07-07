@@ -18,6 +18,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "string.h"
 
 #include "error_bms.h"
 //#include "uart_bms.h"
@@ -37,7 +38,7 @@ uint8_t BlinkSpeed = 0;
 UART_HandleTypeDef uartHandle;
 //__IO ITStatus UartReady = RESET;
 
-char *aTxBuffer = "Abcd";
+char aTxBuffer[] = {72, 105, 32, 58, 41, 13, 10};
 
 /* Private function prototypes -----------------------------------------------*/
 static void SystemClock_Config(void);
@@ -69,32 +70,31 @@ int main(void) {
 
 #ifdef BOARD_BMS12S
 	for (uint8_t i = 0u; i < 4; i++) {
-		BoardMBS12S_LED_G_On();
-		BoardMBS12S_LED_R_Off();
+		BoardBMS12S_LED_G_On();
+		BoardBMS12S_LED_R_Off();
 		HAL_Delay(250);
-		BoardMBS12S_LED_G_Off();
-		BoardMBS12S_LED_R_On();
+		BoardBMS12S_LED_G_Off();
+		BoardBMS12S_LED_R_On();
 		HAL_Delay(250);
 	}
-	BoardMBS12S_LED_R_Off();
+	BoardBMS12S_LED_R_Off();
 #else
 	for (uint8_t i = 0u; i < 2; i++) {
-		BoardMBS12S_LED_G_On();
-		BoardMBS12S_LED_B_Off();
+		BoardBMS12S_LED_G_On();
+		BoardBMS12S_LED_B_Off();
 		HAL_Delay(250);
-		BoardMBS12S_LED_G_Off();
-		BoardMBS12S_LED_O_On();
+		BoardBMS12S_LED_G_Off();
+		BoardBMS12S_LED_O_On();
 		HAL_Delay(250);
-		BoardMBS12S_LED_O_Off();
-		BoardMBS12S_LED_R_On();
+		BoardBMS12S_LED_O_Off();
+		BoardBMS12S_LED_R_On();
 		HAL_Delay(250);
-		BoardMBS12S_LED_R_Off();
-		BoardMBS12S_LED_B_On();
+		BoardBMS12S_LED_R_Off();
+		BoardBMS12S_LED_B_On();
 		HAL_Delay(250);
 	}
-	BoardMBS12S_LED_B_Off();
+	BoardBMS12S_LED_B_Off();
 #endif /* BOARD_BMS12S */
-
 
 	uartHandle.Instance = USARTx;
 	uartHandle.Init.BaudRate = 9600;
@@ -111,29 +111,29 @@ int main(void) {
 
 	HAL_Delay(20);
 	if(uartHandle.gState == HAL_UART_STATE_READY) {
-		BoardMBS12S_LED_G_On();
-		BoardMBS12S_LED_R_On();
+		BoardBMS12S_LED_G_On();
+		BoardBMS12S_LED_R_On();
 		HAL_Delay(1000);
-		BoardMBS12S_LED_R_Off();
-		BoardMBS12S_LED_G_Off();
+		BoardBMS12S_LED_R_Off();
+		BoardBMS12S_LED_G_Off();
 	}
 
 	while (1) {
-		BoardMBS12S_LED_G_On();
+		BoardBMS12S_LED_G_On();
 		HAL_Delay(100);
-		BoardMBS12S_LED_G_Off();
+		BoardBMS12S_LED_G_Off();
 		HAL_Delay(900);
 
-		if (HAL_UART_Transmit_IT(&uartHandle, (uint8_t*) aTxBuffer, 4)
+		if (HAL_UART_Transmit_IT(&uartHandle, (uint8_t*) aTxBuffer, strlen(aTxBuffer))
 				!= HAL_OK) {
 //		if (HAL_UART_Transmit(&UartHandle, (uint8_t*) aTxBuffer, 4u, 100u)
 //						!= HAL_OK) {
 			Error_Handler();
 		} else {
 			for (uint8_t i = 0; i < 3; i++) {
-				BoardMBS12S_LED_G_On();
+				BoardBMS12S_LED_G_On();
 				HAL_Delay(50);
-				BoardMBS12S_LED_G_Off();
+				BoardBMS12S_LED_G_Off();
 				HAL_Delay(50);
 			}
 		}
@@ -145,11 +145,11 @@ int main(void) {
 // Not sure how HAL delay will work in an interrupt context
 //void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart) {
 //	for(uint8_t i = 0 ; i < 2 ; i++) {
-//		BoardMBS12S_LED_G_On();
-//		BoardMBS12S_LED_R_On();
+//		BoardBMS12S_LED_G_On();
+//		BoardBMS12S_LED_R_On();
 //		HAL_Delay(50);
-//		BoardMBS12S_LED_R_Off();
-//		BoardMBS12S_LED_G_Off();
+//		BoardBMS12S_LED_R_Off();
+//		BoardBMS12S_LED_G_Off();
 //		HAL_Delay(50);
 //	}
 //}

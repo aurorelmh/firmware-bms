@@ -33,36 +33,36 @@ void BoardBMS12S_LED_Init() {
 #endif
 }
 
-void BoardMBS12S_LED_G_On() {
+void BoardBMS12S_LED_G_On() {
 	HAL_GPIO_WritePin(LED_G_GPIO_PORT, LED_G_GPIO_PIN, GPIO_PIN_SET);
 }
 
-void BoardMBS12S_LED_G_Off() {
+void BoardBMS12S_LED_G_Off() {
 	HAL_GPIO_WritePin(LED_G_GPIO_PORT, LED_G_GPIO_PIN, GPIO_PIN_RESET);
 }
 
-void BoardMBS12S_LED_R_On() {
+void BoardBMS12S_LED_R_On() {
 	HAL_GPIO_WritePin(LED_R_GPIO_PORT, LED_R_GPIO_PIN, GPIO_PIN_SET);
 }
 
-void BoardMBS12S_LED_R_Off() {
+void BoardBMS12S_LED_R_Off() {
 	HAL_GPIO_WritePin(LED_R_GPIO_PORT, LED_R_GPIO_PIN, GPIO_PIN_RESET);
 }
 
 #ifndef BOARD_BMS12S
-void BoardMBS12S_LED_O_On() {
+void BoardBMS12S_LED_O_On() {
 	HAL_GPIO_WritePin(LED_O_GPIO_PORT, LED_O_GPIO_PIN, GPIO_PIN_SET);
 }
 
-void BoardMBS12S_LED_O_Off() {
+void BoardBMS12S_LED_O_Off() {
 	HAL_GPIO_WritePin(LED_O_GPIO_PORT, LED_O_GPIO_PIN, GPIO_PIN_RESET);
 }
 
-void BoardMBS12S_LED_B_On() {
+void BoardBMS12S_LED_B_On() {
 	HAL_GPIO_WritePin(LED_B_GPIO_PORT, LED_B_GPIO_PIN, GPIO_PIN_SET);
 }
 
-void BoardMBS12S_LED_B_Off() {
+void BoardBMS12S_LED_B_Off() {
 	HAL_GPIO_WritePin(LED_B_GPIO_PORT, LED_B_GPIO_PIN, GPIO_PIN_RESET);
 }
 #endif
