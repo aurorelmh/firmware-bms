@@ -8,7 +8,7 @@
   */
 void BoardBMS12S_UART_Start(UART_HandleTypeDef * uartHandle) {
     /* Configure the UART peripheral */
-	uartHandle->Instance = USART2;
+	uartHandle->Instance = USARTx;
 	uartHandle->Init.BaudRate = 9600;
 	uartHandle->Init.WordLength = UART_WORDLENGTH_8B;
 	uartHandle->Init.StopBits = UART_STOPBITS_1;
@@ -37,11 +37,11 @@ void BoardBMS12S_UART_Start(UART_HandleTypeDef * uartHandle) {
 /**
   * @brief  Transmission of a packet via UART peripheral.
   * @param  uartHandle pointer to a UART_HandleTypeDef structure configured for the specified UART.
-  * @param  aTxBuffer buffer that contains data to send.
+  * @param  buffer buffer that contains data to send.
   * @retval none
   */
-void BoardBMS12S_UART_Send(UART_HandleTypeDef * uartHandle, char * aTxBuffer) {
-	if (HAL_UART_Transmit_IT(uartHandle, (uint8_t*) aTxBuffer, strlen(aTxBuffer)) != HAL_OK) {
+void BoardBMS12S_UART_Send(UART_HandleTypeDef * uartHandle, char * buffer) {
+	if (HAL_UART_Transmit_IT(uartHandle, (uint8_t*) buffer, strlen(buffer)) != HAL_OK) {
 		Error_Handler();
 	}
 	else {

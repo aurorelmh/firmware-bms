@@ -32,9 +32,10 @@ uint8_t BlinkSpeed = 0;
 #endif
 
 UART_HandleTypeDef uartHandle;
-//__IO ITStatus UartReady = RESET;
+I2C_HandleTypeDef I2cHandle;
 
-char aTxBuffer[] = {72, 105, 32, 58, 41, 13, 10};
+char buffer[] = {72, 105, 32, 58, 41, 13, 10};
+uint8_t data[24];
 
 /* Private function prototypes -----------------------------------------------*/
 static void SystemClock_Config(void);
@@ -92,8 +93,30 @@ int main(void) {
 	BoardBMS12S_LED_B_Off();
 #endif /* BOARD_BMS12S */
 
-	BoardBMS12S_UART_Start(&uartHandle);
-	HAL_Delay(200);
+	// BoardBMS12S_UART_Start(&uartHandle);
+	HAL_Delay(500);
+
+	I2cHandle.Instance             = I2C1;
+	I2cHandle.Init.AddressingMode  = I2C_ADDRESSINGMODE_10BIT;
+	I2cHandle.Init.ClockSpeed      = 400000;
+	I2cHandle.Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
+	I2cHandle.Init.DutyCycle       = I2C_DUTYCYCLE_16_9;
+	I2cHandle.Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
+	I2cHandle.Init.NoStretchMode   = I2C_NOSTRETCH_DISABLE;
+	I2cHandle.Init.OwnAddress1     = 0x30;
+	I2cHandle.Init.OwnAddress2     = 0xFE;
+
+	
+	Error_Handler_LED(HAL_I2C_Init(&I2cHandle));
+	if(I2cHandle.State == HAL_I2C_STATE_READY) {
+		BoardBMS12S_LED_G_On();
+		BoardBMS12S_LED_R_On();
+		HAL_Delay(1000);
+		BoardBMS12S_LED_R_Off();
+		BoardBMS12S_LED_G_Off();
+	}
+
+	HAL_Delay(1000);
 
 	while (1) {
 		BoardBMS12S_LED_G_On();
@@ -101,8 +124,19 @@ int main(void) {
 		BoardBMS12S_LED_G_Off();
 		HAL_Delay(900);
 
-		BoardBMS12S_UART_Send(&uartHandle, aTxBuffer);
+		// sprintf(data, "Tick number %d\r\n", HAL_GetTick());
+		// BoardBMS12S_UART_Send(&uartHandle, data);
 
+		// if (HAL_I2C_Master_Transmit_IT(&I2cHandle, I2cHandle.Init.OwnAddress1, (uint8_t*) buffer, strlen(buffer)) != HAL_OK) {
+		Error_Handler_LED(HAL_I2C_Master_Transmit_IT(&I2cHandle, I2cHandle.Init.OwnAddress1, (uint8_t*) buffer, strlen(buffer)));
+		// else {
+		// 	for (uint8_t i = 0; i < 3; i++) {
+		// 		BoardBMS12S_LED_G_On();
+		// 		HAL_Delay(50);
+		// 		BoardBMS12S_LED_G_Off();
+		// 		HAL_Delay(50);
+		// 	}
+		// }
 	}
 }
 

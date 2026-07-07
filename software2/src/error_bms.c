@@ -18,3 +18,38 @@ void Error_Handler() {
 		HAL_Delay(450);
 	}
 }
+
+void Error_Handler_LED(HAL_StatusTypeDef status) {
+	HAL_Delay(500);
+
+	if(status == HAL_OK) {
+		for (int i = 0 ; i < 2 ; i ++) {
+			BoardBMS12S_LED_G_On();
+			HAL_Delay(500);
+			BoardBMS12S_LED_G_Off();
+			HAL_Delay(500);
+		}
+	}
+
+	else if(status == HAL_ERROR) {
+		for (int i = 0 ; i < 2 ; i ++) {
+			BoardBMS12S_LED_R_On();
+			HAL_Delay(500);
+			BoardBMS12S_LED_R_Off();
+			HAL_Delay(500);
+		}
+	}
+
+	else {
+		for (int i = 0 ; i < 2 ; i ++) {
+			BoardBMS12S_LED_G_On();
+			BoardBMS12S_LED_R_Off();
+			HAL_Delay(500);
+			BoardBMS12S_LED_G_Off();
+			BoardBMS12S_LED_R_On();
+			HAL_Delay(500);
+		}
+	}
+	
+	HAL_Delay(500);
+}
