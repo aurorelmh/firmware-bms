@@ -19,6 +19,12 @@ void Error_Handler() {
 	}
 }
 
+/**
+ * @brief  This function is executed when debugging an error occurence,
+ *         each LED pattern is a different peripheral state.
+ * @param  status current status of the peripheral.
+ * @retval None
+ */
 void Error_Handler_LED(HAL_StatusTypeDef status) {
 	BoardBMS12S_LED_G_On();
 	HAL_Delay(250);
