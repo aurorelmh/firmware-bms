@@ -36,7 +36,8 @@ void BoardBMS12S_UART_Start(UART_HandleTypeDef * uartHandle) {
 
 /**
   * @brief  Transmission of a packet via UART peripheral.
-  * @param  uartHandle pointer to a UART_HandleTypeDef structure configured for the specified UART.
+  * @param  uartHandle pointer to a UART_HandleTypeDef structure 
+  *         configured for the specified UART.
   * @param  buffer buffer that contains data to send.
   * @retval none
   */
