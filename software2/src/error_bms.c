@@ -20,6 +20,13 @@ void Error_Handler() {
 }
 
 void Error_Handler_LED(HAL_StatusTypeDef status) {
+	BoardBMS12S_LED_G_On();
+	HAL_Delay(250);
+	BoardBMS12S_LED_R_On();
+	HAL_Delay(250);
+	BoardBMS12S_LED_G_Off();
+	HAL_Delay(250);
+	BoardBMS12S_LED_R_Off();
 	HAL_Delay(500);
 
 	if(status == HAL_OK) {
@@ -40,16 +47,35 @@ void Error_Handler_LED(HAL_StatusTypeDef status) {
 		}
 	}
 
+	else if(status == HAL_BUSY) {
+		for (int i = 0 ; i < 4 ; i ++) {
+			BoardBMS12S_LED_G_On();
+			HAL_Delay(250);
+			BoardBMS12S_LED_G_Off();
+			HAL_Delay(250);
+		}
+	}
+
+	else if(status == HAL_TIMEOUT) {
+		for (int i = 0 ; i < 4 ; i ++) {
+			BoardBMS12S_LED_R_On();
+			HAL_Delay(250);
+			BoardBMS12S_LED_R_Off();
+			HAL_Delay(250);
+		}
+	}
+
 	else {
 		for (int i = 0 ; i < 2 ; i ++) {
 			BoardBMS12S_LED_G_On();
 			BoardBMS12S_LED_R_Off();
-			HAL_Delay(500);
+			HAL_Delay(250);
 			BoardBMS12S_LED_G_Off();
 			BoardBMS12S_LED_R_On();
-			HAL_Delay(500);
+			HAL_Delay(250);
+			BoardBMS12S_LED_R_Off();
 		}
 	}
 	
-	HAL_Delay(500);
+	HAL_Delay(1000);
 }

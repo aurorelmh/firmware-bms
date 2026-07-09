@@ -67,14 +67,13 @@ int main(void) {
 
 #ifdef BOARD_BMS12S
 	for (uint8_t i = 0u; i < 4; i++) {
-		BoardBMS12S_LED_G_On();
-		BoardBMS12S_LED_R_Off();
-		HAL_Delay(250);
-		BoardBMS12S_LED_G_Off();
-		BoardBMS12S_LED_R_On();
-		HAL_Delay(250);
-	}
+	BoardBMS12S_LED_G_On();
+	BoardBMS12S_LED_R_On();
+	HAL_Delay(500);
+	BoardBMS12S_LED_G_Off();
 	BoardBMS12S_LED_R_Off();
+	HAL_Delay(500);
+	
 #else
 	for (uint8_t i = 0u; i < 2; i++) {
 		BoardBMS12S_LED_G_On();
