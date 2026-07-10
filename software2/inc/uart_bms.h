@@ -22,5 +22,8 @@
 #define USARTx_IRQn                      USART2_IRQn
 #define USARTx_IRQHandler                USART2_IRQHandler
 
-void BoardBMS12S_UART_Start(UART_HandleTypeDef * uartHandle);
-void BoardBMS12S_UART_Send(UART_HandleTypeDef * uartHandle, char * aTxBuffer);
+
+void BoardBMS12S_UART_Start();
+void BoardBMS12S_UART_Send(char * buffer);
+char * StatusToString(HAL_StatusTypeDef status);
+void BoardBMS12S_Print(char * packet);
